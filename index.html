@@ -3,196 +3,613 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
 <title>Download TaskMeet</title>
-<meta name="description" content="Download the TaskMeet app for Mac or Windows, and how to install it.">
+<meta name="description" content="The TaskMeet app for our office, for Mac and Windows, and the colleague handbook.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23EE7C53'/%3E%3Cg stroke='%23141416' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M16.5 20.5v7M21.5 15.5v17M26.5 17.5v13M31.5 21v6'/%3E%3C/g%3E%3C/svg%3E">
 <style>
+  /* TaskMeet's colours: warm white or deep black, with coral. Flat surfaces, no glass. The 3D is in the hero orb, the
+     app preview and the handbook, and stops for visitors who ask their computer for less motion. */
   :root {
-    --bg: #F8F5F4; --raised: #FFFFFF; --line: #E6DCE1; --ink: #141416; --soft: #625A62;
+    --bg: #F8F5F4; --raised: #FFFFFF; --line: #E6DCE1; --ink: #141416; --soft: #625A62; --faint: #847B81;
     --coral: #EE7C53; --on-coral: #141416; --tint: #F3EEF0; --strong: #A3492F; --warn: #FCEFE9;
+    --lift: 0 40px 70px -40px rgba(90, 45, 25, 0.45), 0 2px 6px rgba(90, 45, 25, 0.06);
+    --wrap: 1120px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0B0B0C; --raised: #151416; --line: #262427; --ink: #F3F0F1; --soft: #A9A1A7;
+      --bg: #0B0B0C; --raised: #151416; --line: #262427; --ink: #F3F0F1; --soft: #A9A1A7; --faint: #7F787D;
       --tint: #1C1A1D; --strong: #F09A78; --warn: #2A1B15;
+      --lift: 0 50px 90px -40px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.4);
     }
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
-  main { max-width: 620px; margin: 0 auto; padding: 56px 24px 40px; }
-  h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; margin: 14px 0 8px; }
-  h2 { font-size: 20px; margin: 44px 0 12px; }
-  h3 { font-size: 16px; margin: 24px 0 8px; }
-  p, ol, ul { margin: 0 0 12px; }
-  ol, ul { padding-left: 22px; }
-  li { margin: 6px 0; }
-  li::marker { color: var(--soft); }
-  b { font-weight: 600; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   a { color: inherit; }
-  .mark { width: 48px; height: 48px; display: block; }
-  .lead { font-size: 19px; color: var(--soft); margin-bottom: 32px; }
-  .get { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--raised); }
-  .button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 22px; border-radius: 12px; background: var(--coral); color: var(--on-coral); font-size: 18px; font-weight: 600; text-decoration: none; }
-  .button:hover { filter: brightness(1.06); }
-  .button:focus-visible, .other:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
-  .size { font-weight: 500; opacity: 0.75; font-size: 15px; }
-  .need { margin: 10px 0 0; color: var(--soft); font-size: 14px; text-align: center; }
-  .rule { height: 1px; background: var(--line); margin: 20px 0 16px; }
-  .other { display: block; text-align: center; font-size: 15px; font-weight: 500; }
-  .other span { color: var(--soft); font-weight: 400; }
-  .notice { margin: 0 0 18px; padding: 12px 14px; border-radius: 10px; background: var(--warn); color: var(--strong); font-weight: 500; }
-  .notice[hidden] { display: none; }
-  details { border: 1px solid var(--line); border-radius: 12px; margin: 10px 0; background: var(--raised); }
-  summary { cursor: pointer; padding: 14px 16px; font-weight: 600; list-style-position: inside; }
-  details > div { padding: 0 16px 6px; }
-  .note { color: var(--soft); font-size: 14px; }
-  .problem { margin: 16px 0; }
-  .problem p { margin: 4px 0; }
-  code { font: 13px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-  .commands { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0 8px; }
-  .commands pre { flex: 1; min-width: 0; margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--tint); overflow-x: auto; }
-  .commands button { min-height: 36px; }
-  details h3 { margin-top: 8px; }
-  button { font: inherit; font-size: 14px; font-weight: 600; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); cursor: pointer; }
-  button[hidden] { display: none; }
-  footer { margin-top: 48px; color: var(--soft); font-size: 13px; }
-  @media (max-width: 480px) { main { padding-top: 32px; } h1 { font-size: 34px; } }
+  h1, h2, h3 { letter-spacing: -0.025em; line-height: 1.12; margin: 0; }
+  p { margin: 0 0 12px; }
+  b { font-weight: 600; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--strong); margin-bottom: 14px; }
+  .soft { color: var(--soft); }
+  :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+  .skip { position: absolute; left: -9999px; top: 8px; z-index: 20; padding: 8px 14px; background: var(--coral); color: var(--on-coral); border-radius: 8px; font-weight: 600; }
+  .skip:focus { left: 12px; }
+
+  /* Top bar */
+  .top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .top.scrolled { border-bottom-color: var(--line); }
+  .top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; text-decoration: none; }
+  .brand svg { width: 30px; height: 30px; }
+  .top nav { margin-left: auto; display: flex; gap: 4px; }
+  .top nav a { text-decoration: none; color: var(--soft); font-size: 15px; font-weight: 500; padding: 8px 12px; border-radius: 8px; }
+  .top nav a:hover { color: var(--ink); background: var(--tint); }
+
+  /* Hero */
+  .hero { position: relative; padding: 56px 0 24px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.02fr 1fr; gap: 32px; align-items: center; }
+  .hero h1 { font-size: clamp(40px, 5.4vw, 64px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.02; margin-bottom: 22px; }
+  .hero h1 em { font-style: normal; color: var(--strong); }
+  .lead { font-size: 19px; color: var(--soft); max-width: 34em; margin-bottom: 30px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .button { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 26px; border-radius: 14px; background: var(--coral); color: var(--on-coral); font-size: 18px; font-weight: 650; text-decoration: none; border: 0; cursor: pointer; transition: transform .15s ease, background-color .15s; }
+  .button:hover { background: #F28D68; }
+  .button:active { transform: translateY(1px); }
+  .button svg { width: 20px; height: 20px; flex: none; }
+  .size { font-weight: 500; opacity: 0.72; font-size: 15px; }
+  .ghost { display: inline-flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 20px; border-radius: 14px; border: 1px solid var(--line); background: var(--raised); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 16px; }
+  .ghost:hover { border-color: var(--soft); }
+  .ghost .size { font-size: 14px; }
+  .need { margin-top: 16px; color: var(--soft); font-size: 14px; }
+  .notice { margin: 0 0 18px; padding: 12px 16px; border-radius: 12px; background: var(--warn); color: var(--strong); font-weight: 500; }
+  .stage { position: relative; aspect-ratio: 1; width: 100%; max-width: 560px; justify-self: center; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .orb-still { position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #F6B08F 0, #EE7C53 28%, #A3492F 62%, transparent 72%); opacity: .85; }
+  .orb-live .orb-still { display: none; }
+  .stage .chip { position: absolute; display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 12px; background: var(--raised); border: 1px solid var(--line); font-size: 13.5px; font-weight: 600; box-shadow: var(--lift); white-space: nowrap; }
+  .chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); flex: none; }
+  .chip.c1 { left: 0; top: 16%; }
+  .chip.c2 { right: 2%; top: 46%; }
+  .chip.c3 { left: 8%; bottom: 12%; }
+  .motion .chip { animation: float 7s ease-in-out infinite; }
+  .motion .chip.c2 { animation-delay: -2.3s; }
+  .motion .chip.c3 { animation-delay: -4.6s; }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+
+  /* The app, in 3D */
+  .preview { padding: 32px 0 40px; }
+  .scene { perspective: 1800px; perspective-origin: 50% 0%; }
+  .device { --rx: 0deg; --s: 1; transform: rotateX(var(--rx)) scale(var(--s)); transform-origin: 50% 0%; border-radius: 18px; border: 1px solid var(--line); background: var(--raised); box-shadow: var(--lift); overflow: hidden; will-change: transform; }
+  .device .bar { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-bottom: 1px solid var(--line); color: var(--faint); font-size: 13px; font-weight: 600; }
+  .device .bar span { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+  .device .bar b { margin-left: 10px; font-weight: 600; }
+  .device img { display: block; width: 100%; height: auto; }
+  .caption { text-align: center; color: var(--soft); font-size: 14px; margin-top: 18px; }
+
+  /* Sections */
+  section.block { padding: 72px 0; }
+  .block h2 { font-size: clamp(30px, 3.6vw, 42px); font-weight: 800; margin-bottom: 14px; }
+  .block .intro { color: var(--soft); font-size: 18px; max-width: 40em; margin-bottom: 36px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { border: 1px solid var(--line); background: var(--raised); border-radius: 18px; padding: 26px; }
+  .card .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--tint); color: var(--strong); display: grid; place-items: center; margin-bottom: 18px; }
+  .card .ic svg { width: 22px; height: 22px; }
+  .card h3 { font-size: 19px; margin-bottom: 8px; }
+  .card p { color: var(--soft); margin: 0; }
+
+  /* Install */
+  .tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--tint); margin-bottom: 26px; }
+  .tabs button { font: inherit; font-weight: 600; font-size: 15px; padding: 10px 22px; border-radius: 10px; border: 0; background: transparent; color: var(--soft); cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--raised); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .no-js .tabs { display: none; }
+  .no-js .tabpanel { display: block !important; margin-bottom: 28px; }
+  .tabpanel h3 { font-size: 20px; margin-bottom: 16px; }
+  .js .tabpanel h3.only-no-js { display: none; }
+  .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .steps li { counter-increment: s; position: relative; border: 1px solid var(--line); background: var(--raised); border-radius: 16px; padding: 22px 22px 22px 70px; min-height: 96px; }
+  .steps li::before { content: counter(s); position: absolute; left: 22px; top: 20px; width: 32px; height: 32px; border-radius: 50%; background: var(--coral); color: var(--on-coral); font-weight: 700; display: grid; place-items: center; }
+  .then { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .then h3 { font-size: 20px; margin-bottom: 14px; }
+  .then ol { margin: 0; padding-left: 22px; }
+  .then li { margin-bottom: 10px; }
+  .then li::marker { color: var(--strong); font-weight: 700; }
+  .safe { border: 1px solid var(--line); border-radius: 16px; padding: 22px; background: var(--raised); display: flex; gap: 16px; }
+  .safe svg { width: 26px; height: 26px; color: var(--strong); flex: none; margin-top: 2px; }
+  .safe p { margin: 0; color: var(--soft); }
+
+  /* Handbook */
+  .guide { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center; border: 1px solid var(--line); background: var(--raised); border-radius: 28px; padding: 56px; }
+  .book-scene { perspective: 1400px; display: grid; place-items: center; padding: 10px 0; }
+  .book { display: block; position: relative; width: min(280px, 70vw); aspect-ratio: 210 / 297; transform-style: preserve-3d; transform: rotateY(-26deg) rotateX(8deg); transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+  .book-scene:hover .book, .book-scene:focus-within .book { transform: rotateY(-8deg) rotateX(3deg); }
+  .book .front { position: absolute; inset: 0; border-radius: 4px 10px 10px 4px; overflow: hidden; transform: translateZ(9px); box-shadow: var(--lift); background: #0B0B0C; }
+  .book .front img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .book .front::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 12px; background: linear-gradient(90deg, rgba(0,0,0,.35), transparent); }
+  .book .pages { position: absolute; top: 4px; bottom: 4px; left: calc(100% - 9px); width: 18px; transform: rotateY(90deg); background: repeating-linear-gradient(90deg, #F3EEEA 0 1px, #DDD3CF 1px 2px); }
+  .book .back { position: absolute; inset: 0; border-radius: 4px 10px 10px 4px; transform: translateZ(-9px); background: #151416; }
+  .guide h2 { margin-bottom: 12px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 24px; padding: 0; list-style: none; }
+  .facts li { padding: 6px 12px; border-radius: 999px; background: var(--tint); font-size: 14px; font-weight: 600; color: var(--soft); }
+  .facts li.lock { color: var(--strong); }
+  .finger { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 20px; }
+  .finger .label { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin-bottom: 8px; }
+  .finger .row { display: flex; gap: 10px; align-items: stretch; }
+  code, pre { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 13.5px; }
+  .finger code { flex: 1; min-width: 0; word-break: break-all; padding: 10px 12px; border-radius: 10px; background: var(--tint); line-height: 1.5; }
+  .small-btn { font: inherit; font-size: 14px; font-weight: 600; padding: 0 16px; min-height: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); cursor: pointer; }
+  .small-btn:hover { border-color: var(--soft); }
+  .check { margin-top: 12px; }
+  .check summary { cursor: pointer; color: var(--strong); font-weight: 600; font-size: 15px; }
+  .check p { color: var(--soft); font-size: 15px; margin: 10px 0 6px; }
+  .check pre { margin: 0 0 8px; padding: 10px 12px; border-radius: 10px; background: var(--tint); overflow-x: auto; }
+
+  /* Help and uninstall */
+  .faq { display: grid; gap: 12px; max-width: 860px; }
+  details.q { border: 1px solid var(--line); border-radius: 16px; background: var(--raised); }
+  details.q summary { cursor: pointer; padding: 20px 56px 20px 22px; font-weight: 600; font-size: 17px; list-style: none; position: relative; }
+  details.q summary::-webkit-details-marker { display: none; }
+  details.q summary::after { content: ""; position: absolute; right: 24px; top: 50%; width: 10px; height: 10px; border-right: 2px solid var(--soft); border-bottom: 2px solid var(--soft); transform: translateY(-70%) rotate(45deg); transition: transform .2s; }
+  details.q[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+  details.q .a { padding: 0 22px 20px; color: var(--soft); }
+  details.q .a ol { padding-left: 20px; margin: 0 0 12px; }
+  .commands { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0 12px; }
+  .commands pre { flex: 1; min-width: 0; margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--tint); overflow-x: auto; color: var(--ink); }
+  .commands button[hidden] { display: none; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--soft); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
+
+  /* Things that move in as you scroll */
+  .motion .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .motion .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .hero .wrap, .guide, .then { grid-template-columns: 1fr; }
+    .hero { padding-top: 24px; }
+    .stage { max-width: 420px; order: -1; margin-bottom: -20px; }
+    .cards, .steps { grid-template-columns: 1fr; }
+    .guide { padding: 32px 24px; gap: 32px; }
+    .top nav { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .book, .button { transition: none; }
+  }
 </style>
 </head>
-<body>
-<main>
-  <header>
-    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F08A60"/><stop offset="1" stop-color="#C85A36"/></linearGradient></defs>
-      <rect width="48" height="48" rx="11" fill="url(#g)"/>
-      <circle cx="24" cy="24" r="15" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="2"/>
-      <g stroke="#141416" stroke-width="3" stroke-linecap="round"><path d="M16.5 20.5v7"/><path d="M21.5 15.5v17"/><path d="M26.5 17.5v13"/><path d="M31.5 21v6"/></g>
-    </svg>
-    <h1>TaskMeet</h1>
-    <p class="lead">The TaskMeet app for our office: your meetings, tasks and projects, on your own computer.</p>
-  </header>
+<body class="no-js">
+<a class="skip" href="#install">Skip to the install steps</a>
 
-  <section class="get" aria-label="Download">
-    <p id="phone" class="notice" hidden>TaskMeet works on a Mac or Windows computer, not on phones or tablets. Open this page on your computer.</p>
-    <a id="get" class="button" href="https://github.com/HarshMarodia5096/taskmeet-download/releases/download/app/TaskMeet.dmg">Download for Mac <span class="size">8 MB</span></a>
-    <p id="get-need" class="need">macOS 12 or newer, Apple chip or Intel</p>
-    <div class="rule"></div>
-    <a id="other" class="other" href="https://github.com/HarshMarodia5096/taskmeet-download/releases/download/app/TaskMeet-Setup.exe">Download for Windows <span>3 MB</span></a>
-    <p id="other-need" class="need">Windows 10 or 11 (64-bit)</p>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="TaskMeet">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F08A60"/><stop offset="1" stop-color="#C85A36"/></linearGradient></defs>
+        <rect width="48" height="48" rx="11" fill="url(#g)"/>
+        <circle cx="24" cy="24" r="15" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="2"/>
+        <g stroke="#141416" stroke-width="3" stroke-linecap="round"><path d="M16.5 20.5v7"/><path d="M21.5 15.5v17"/><path d="M26.5 17.5v13"/><path d="M31.5 21v6"/></g>
+      </svg>
+      TaskMeet
+    </a>
+    <nav aria-label="On this page">
+      <a href="#install">Install</a>
+      <a href="#handbook">Handbook</a>
+      <a href="#help">Help</a>
+      <a href="#uninstall">Uninstall</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">For our office</div>
+        <h1 id="hero-title">Your meetings, tasks and projects. <em>On your own computer.</em></h1>
+        <p class="lead">TaskMeet records the 7 PM stand-up, turns what was said into tasks, and keeps your day in one place. Install it once; it finds the office TaskMeet by itself.</p>
+        <p id="phone" class="notice" hidden>TaskMeet works on a Mac or Windows computer, not on phones or tablets. Open this page on your computer.</p>
+        <div class="actions">
+          <a id="get" class="button" href="https://github.com/HarshMarodia5096/taskmeet-download/releases/download/app/TaskMeet.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span id="get-label">Download for Mac</span> <span class="size" id="get-size">8 MB</span></a>
+          <a id="other" class="ghost" href="https://github.com/HarshMarodia5096/taskmeet-download/releases/download/app/TaskMeet-Setup.exe"><span id="other-label">Also for Windows</span> <span class="size" id="other-size">3 MB</span></a>
+        </div>
+        <p class="need"><span id="get-need">macOS 12 or newer, Apple chip or Intel</span> · <span id="other-need">Windows 10 or 11 (64-bit)</span></p>
+      </div>
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="orb-still"></div>
+        <canvas id="orb"></canvas>
+        <div class="chip c1"><i></i>7 PM stand-up</div>
+        <div class="chip c2"><i></i>Tasks from what was said</div>
+        <div class="chip c3"><i></i>English · Hindi · Gujarati</div>
+      </div>
+    </div>
   </section>
 
-  <h2>Before you start</h2>
-  <ul>
-    <li>Be on the <b>office Wi-Fi</b>. TaskMeet only works there.</li>
-    <li>Have your <b>TaskMeet username</b> and <b>password</b> ready. Your admin or manager gives them to you.</li>
-  </ul>
+  <section class="preview" aria-label="What TaskMeet looks like">
+    <div class="wrap">
+      <div class="scene">
+        <div class="device" id="device">
+          <div class="bar" aria-hidden="true"><span></span><span></span><span></span><b>TaskMeet</b></div>
+          <picture>
+            <source srcset="assets/app-dark.jpg" media="(prefers-color-scheme: dark)">
+            <img src="assets/app-light.jpg" width="1600" height="1000" alt="TaskMeet's Overview and Stand-Up page, with today's tasks, the stand-up streak and the activity heatmap" loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </div>
+      <p class="caption">Overview &amp; Stand-Up, the page TaskMeet opens with. Sample data.</p>
+    </div>
+  </section>
 
-  <h2>How to install</h2>
-  <details id="mac-steps" open>
-    <summary>On a Mac</summary>
-    <div><ol>
-      <li>Open <b>TaskMeet.dmg</b> and drag TaskMeet onto the Applications folder.</li>
-      <li>Open TaskMeet from Applications. The Mac says <i>“TaskMeet” Not Opened</i>. This is normal: click <b>Done</b>, not Move to Bin.</li>
-      <li>Open <b>System Settings › Privacy &amp; Security</b>, scroll down, click <b>Open Anyway</b> next to TaskMeet, and enter your Mac password. You only do this once.</li>
-    </ol></div>
-  </details>
-  <details id="win-steps" open>
-    <summary>On a Windows PC</summary>
-    <div><ol>
-      <li>If your browser says <i>TaskMeet-Setup.exe isn't commonly downloaded</i>, keep it. In Edge: click <b>⋯</b> › <b>Keep</b> › <b>Show more</b> › <b>Keep anyway</b>. In Chrome: click <b>Keep</b>.</li>
-      <li>Double-click <b>TaskMeet-Setup.exe</b>.</li>
-      <li>If Windows says <i>Windows protected your PC</i>, click <b>More info</b>, then <b>Run anyway</b>.</li>
-      <li>Follow the installer, then open TaskMeet.</li>
-    </ol></div>
-  </details>
+  <section class="block" aria-labelledby="before-title">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">Before you start</div>
+        <h2 id="before-title">Three things to have ready</h2>
+      </div>
+      <div class="cards">
+        <div class="card reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.6a10 10 0 0 1 14 0"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M12 20h.01"/></svg></div>
+          <h3>The office Wi-Fi</h3><p>TaskMeet works only at the office. Join the office Wi-Fi before you open it.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 9.2-9.2"/><path d="m17 6 3 3"/><path d="m14.5 8.5 2 2"/></svg></div>
+          <h3>Your username and password</h3><p>Your admin or manager gives them to you.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/></svg></div>
+          <h3>A microphone</h3><p>The one built into your computer is fine. TaskMeet uses it for meetings and to learn your voice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <h3>Then, on both</h3>
-  <ol>
-    <li>TaskMeet finds the office TaskMeet by itself. Sign in with your username and password.</li>
-    <li>If TaskMeet asks you to choose a new password, choose one only you know.</li>
-    <li>When TaskMeet asks for the microphone, click <b>Allow</b>. It needs it to record meetings.</li>
-    <li>Record your voice when TaskMeet asks, so it knows who is speaking in a meeting.</li>
-  </ol>
-  <p class="note">The connection to the office TaskMeet is encrypted, and the app talks only to that one computer.</p>
+  <section class="block" id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">Install</div>
+        <h2 id="install-title">Install TaskMeet in a few minutes</h2>
+        <p class="intro">Your computer asks you once to confirm TaskMeet, because it is made for our office and not sold in an app store. That is expected for TaskMeet from this page.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Your computer">
+        <button type="button" role="tab" id="tab-mac" aria-controls="mac-steps" aria-selected="true">Mac</button>
+        <button type="button" role="tab" id="tab-win" aria-controls="win-steps" aria-selected="false" tabindex="-1">Windows</button>
+      </div>
+      <div class="tabpanel" id="mac-steps" role="tabpanel" aria-labelledby="tab-mac">
+        <h3 class="only-no-js">On a Mac</h3>
+        <ol class="steps">
+          <li>Open <b>TaskMeet.dmg</b> and drag <b>TaskMeet</b> onto the <b>Applications</b> folder.</li>
+          <li>Open TaskMeet from Applications. The Mac says <b>“TaskMeet” Not Opened</b>. This is normal: click <b>Done</b>, not Move to Bin.</li>
+          <li>Open <b>System Settings › Privacy &amp; Security</b>, scroll down, and click <b>Open Anyway</b> next to TaskMeet.</li>
+          <li>Enter your Mac password. You only do this once; after that TaskMeet opens like any app.</li>
+        </ol>
+      </div>
+      <div class="tabpanel" id="win-steps" role="tabpanel" aria-labelledby="tab-win" hidden>
+        <h3 class="only-no-js">On a Windows PC</h3>
+        <ol class="steps">
+          <li>If your browser says <b>TaskMeet-Setup.exe isn't commonly downloaded</b>, keep it. In Edge: click <b>⋯ › Keep › Show more › Keep anyway</b>. In Chrome: click <b>Keep</b>.</li>
+          <li>Double-click <b>TaskMeet-Setup.exe</b>.</li>
+          <li>If Windows says <b>Windows protected your PC</b>, click <b>More info</b>, then <b>Run anyway</b>.</li>
+          <li>Follow the installer, then open TaskMeet.</li>
+        </ol>
+      </div>
+      <div class="then reveal">
+        <div>
+          <h3>Then, on both</h3>
+          <ol>
+            <li>TaskMeet finds the office TaskMeet by itself. Sign in with your username and password.</li>
+            <li>If TaskMeet asks you to choose a new password, choose one only you know.</li>
+            <li>When TaskMeet asks for the microphone, click <b>Allow</b>. It needs it to record meetings.</li>
+            <li>Record your voice when TaskMeet asks, so it knows who is speaking in a meeting.</li>
+          </ol>
+        </div>
+        <div class="safe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <p><b>Private by design.</b> The connection to the office TaskMeet is encrypted, and the app talks only to that one computer. Your voice is kept only as an encrypted voice profile; meeting recordings are deleted once the summary is ready.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <h2>If something goes wrong</h2>
-  <div class="problem">
-    <p><b>“TaskMeet can't be reached”</b></p>
-    <p>Check that you are on the office Wi-Fi, then click <b>Try again</b>. If it still fails, the TaskMeet computer may be switched off: ask your admin.</p>
-  </div>
-  <div class="problem">
-    <p><b>“A different computer answered”</b> or TaskMeet asks for an address</p>
-    <p>Click <b>Use the address that came with TaskMeet</b> if you see it. Otherwise ask your admin for the current office address, open <b>TaskMeet › Office server…</b> in the menu, paste the whole address and click <b>Connect</b>.</p>
-  </div>
-  <div class="problem">
-    <p><b>Forgot your password</b></p>
-    <p>Ask your admin or manager for a new one.</p>
-  </div>
-  <div class="problem">
-    <p><b>The meeting does not hear you</b></p>
-    <p>Allow the microphone for TaskMeet. Mac: System Settings › Privacy &amp; Security › Microphone. Windows: Settings › Privacy &amp; security › Microphone.</p>
-  </div>
-  <p>Still stuck? Ask your admin.</p>
+  <section class="block" id="handbook" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="guide reveal">
+        <div class="book-scene">
+          <a class="book" href="TaskMeet-Handbook.pdf" download aria-label="Download the colleague handbook (PDF)">
+            <span class="back"></span>
+            <span class="pages"></span>
+            <span class="front"><img src="assets/handbook-cover.jpg" width="840" height="1188" alt="" loading="lazy" decoding="async"></span>
+          </a>
+        </div>
+        <div>
+          <div class="eyebrow">Colleague handbook</div>
+          <h2 id="guide-title">Everything about TaskMeet, in one document</h2>
+          <p class="soft">How to install it, sign in and record your voice, your daily overview, the 7 PM stand-up, projects, meetings, and the pages for Sub Managers and Managers. With pictures of every screen.</p>
+          <ul class="facts">
+            <li>PDF · 3 MB</li>
+            <li>23 pages</li>
+            <li class="lock">Locked: it cannot be edited</li>
+          </ul>
+          <div class="actions">
+            <a class="button" href="TaskMeet-Handbook.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Download the handbook</a>
+            <a class="ghost" href="TaskMeet-Handbook.pdf" target="_blank" rel="noopener">Read it in the browser</a>
+          </div>
+          <div class="finger">
+            <div class="label">Fingerprint (SHA-256)</div>
+            <div class="row"><code id="guide-sha">04f53df9803ad3f78e136dc795740940c0ea9f4f60d9430180c9e755cf4a4613</code><button type="button" class="small-btn" data-copy="guide-sha" hidden>Copy</button></div>
+            <details class="check">
+              <summary>How to check your copy</summary>
+              <p>The fingerprint changes if a single letter of the file changes. Run this, and compare the result with the code above.</p>
+              <p>On a Mac, in Terminal:</p>
+              <pre>shasum -a 256 ~/Downloads/TaskMeet-Handbook.pdf</pre>
+              <p>On Windows, in PowerShell:</p>
+              <pre>Get-FileHash $HOME\Downloads\TaskMeet-Handbook.pdf</pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <h2>Uninstall TaskMeet</h2>
-  <details id="uninstall">
-    <summary>How to remove TaskMeet from your computer</summary>
-    <div>
-      <h3>On a Mac</h3>
-      <ol>
-        <li>Quit TaskMeet (<b>TaskMeet › Quit TaskMeet</b>).</li>
-        <li>Open <b>Terminal</b> (press ⌘ Space, type Terminal, press Return), paste these lines and press Return:</li>
-      </ol>
-      <div class="commands"><pre id="mac-uninstall"><code>rm -rf /Applications/TaskMeet.app \
+  <section class="block" id="help" aria-labelledby="help-title">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">Help</div>
+        <h2 id="help-title">If something goes wrong</h2>
+        <p class="intro">Most problems have a one-minute fix. Still stuck? Ask your admin, and tell them what the screen says.</p>
+      </div>
+      <div class="faq">
+        <details class="q reveal"><summary>“TaskMeet can't be reached”</summary><div class="a"><p>Check that you are on the office Wi-Fi, then click <b>Try again</b>. If it still fails, the TaskMeet computer may be switched off: ask your admin.</p></div></details>
+        <details class="q reveal"><summary>“A different computer answered”, or TaskMeet asks for an address</summary><div class="a"><p>Click <b>Use the address that came with TaskMeet</b> if you see it. Otherwise ask your admin for the current office address, open <b>TaskMeet › Office server…</b> in the menu, paste the whole address and click <b>Connect</b>.</p></div></details>
+        <details class="q reveal"><summary>Forgot your password</summary><div class="a"><p>Ask your admin or manager for a new one.</p></div></details>
+        <details class="q reveal"><summary>The meeting does not hear you</summary><div class="a"><p>Allow the microphone for TaskMeet. Mac: <b>System Settings › Privacy &amp; Security › Microphone</b>. Windows: <b>Settings › Privacy &amp; security › Microphone</b>. Then pick the right microphone in TaskMeet under <b>Settings › Voice &amp; Microphone</b>.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="uninstall" aria-labelledby="uninstall-title">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">Uninstall</div>
+        <h2 id="uninstall-title">Remove TaskMeet from your computer</h2>
+        <p class="intro">Your meetings and tasks stay in the office TaskMeet.</p>
+      </div>
+      <div class="faq">
+        <details class="q reveal"><summary>On a Mac</summary><div class="a">
+          <ol>
+            <li>Quit TaskMeet (<b>TaskMeet › Quit TaskMeet</b>).</li>
+            <li>Open Terminal (press ⌘ Space, type Terminal, press Return), paste these lines and press Return:</li>
+          </ol>
+          <div class="commands"><pre id="mac-uninstall">rm -rf /Applications/TaskMeet.app \
   ~/Library/"Application Support"/app.taskmeet.desktop \
   ~/Library/Caches/app.taskmeet.desktop \
   ~/Library/WebKit/app.taskmeet.desktop
-tccutil reset Microphone app.taskmeet.desktop</code></pre><button id="copy-uninstall" type="button" hidden>Copy</button></div>
-      <p class="note">This removes the app, its saved sign-in and the microphone permission. Your meetings and tasks stay in the office TaskMeet.</p>
-      <h3>On a Windows PC</h3>
-      <ol>
-        <li>Quit TaskMeet (<b>TaskMeet › Quit TaskMeet</b>).</li>
-        <li>Open <b>Settings › Apps › Installed apps</b>, click <b>⋯</b> next to TaskMeet, then <b>Uninstall</b>.</li>
-        <li>Tick <b>Delete the application data</b>, then click <b>Uninstall</b>.</li>
-      </ol>
+tccutil reset Microphone app.taskmeet.desktop</pre><button type="button" class="small-btn" data-copy="mac-uninstall" hidden>Copy</button></div>
+          <p>This removes the app, its saved sign-in and the microphone permission.</p>
+        </div></details>
+        <details class="q reveal"><summary>On a Windows PC</summary><div class="a">
+          <ol>
+            <li>Quit TaskMeet (<b>TaskMeet › Quit TaskMeet</b>).</li>
+            <li>Open <b>Settings › Apps › Installed apps</b>, click <b>⋯</b> next to TaskMeet, then <b>Uninstall</b>.</li>
+            <li>Tick <b>Delete the application data</b>, then click <b>Uninstall</b>.</li>
+          </ol>
+        </div></details>
+      </div>
     </div>
-  </details>
-
-  <footer>Updated 22 December 2026</footer>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>TaskMeet for our office · Updated 22 December 2026</span>
+    <span>Questions? Ask your admin.</span>
+  </div>
+</footer>
+
 <script>
-  (function () {
-    var nav = navigator, hints = nav.userAgentData || {};
-    var ua = nav.userAgent || "", platform = hints.platform || nav.platform || "";
-    var tablet = /mac/i.test(platform) && nav.maxTouchPoints > 1; // an iPad says it is a Mac
-    var phone = hints.mobile === true || tablet || /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
-    var windows = !phone && /win/i.test(platform + " " + ua);
-    var $ = function (id) { return document.getElementById(id); };
+(function () {
+  "use strict";
+  var doc = document.documentElement, body = document.body;
+  body.classList.remove("no-js");
+  body.classList.add("js");
+  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!still) body.classList.add("motion");
+  var $ = function (id) { return document.getElementById(id); };
 
-    if (phone) $("phone").hidden = false;
-    if (windows) {
-      var get = $("get"), other = $("other"), href = get.getAttribute("href");
-      get.setAttribute("href", other.getAttribute("href"));
-      other.setAttribute("href", href);
-      var label = get.innerHTML;
-      get.innerHTML = other.innerHTML.replace("<span>", '<span class="size">');
-      other.innerHTML = label.replace(' class="size"', "");
-      var need = $("get-need").textContent;
-      $("get-need").textContent = $("other-need").textContent;
-      $("other-need").textContent = need;
-    }
-    if (!phone) $(windows ? "mac-steps" : "win-steps").open = false;
+  // ── Which computer is this? Offer its download first, and tell phone visitors to use a computer. ──
+  var nav = navigator, hints = nav.userAgentData || {};
+  var ua = nav.userAgent || "", platform = hints.platform || nav.platform || "";
+  var tablet = /mac/i.test(platform) && nav.maxTouchPoints > 1; // an iPad says it is a Mac
+  var phone = hints.mobile === true || tablet || /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+  var windows = !phone && /win/i.test(platform + " " + ua);
+  if (phone) $("phone").hidden = false;
+  if (windows) {
+    var get = $("get"), other = $("other"), href = get.getAttribute("href");
+    get.setAttribute("href", other.getAttribute("href"));
+    other.setAttribute("href", href);
+    var getSize = $("get-size").textContent;
+    $("get-size").textContent = $("other-size").textContent;
+    $("other-size").textContent = getSize;
+    $("get-label").textContent = "Download for Windows";
+    $("other-label").textContent = "Also for Mac";
+    var need = $("get-need").textContent;
+    $("get-need").textContent = $("other-need").textContent;
+    $("other-need").textContent = need;
+  }
 
-    var button = $("copy-uninstall"), from = $("mac-uninstall");
+  // ── Install tabs, the visitor's computer first ──
+  var tabs = [$("tab-mac"), $("tab-win")];
+  function pick(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { pick(t); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); pick(tabs[1 - i], true); }
+    });
+  });
+  pick(windows ? tabs[1] : tabs[0]);
+
+  // ── Copy buttons ──
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (button) {
+    var from = $(button.getAttribute("data-copy"));
     button.hidden = false;
     button.addEventListener("click", function () {
       var done = function () { button.textContent = "Copied"; setTimeout(function () { button.textContent = "Copy"; }, 2000); };
       if (nav.clipboard && nav.clipboard.writeText) nav.clipboard.writeText(from.textContent.trim()).then(done, function () {});
       else { var r = document.createRange(); r.selectNodeContents(from); getSelection().removeAllRanges(); getSelection().addRange(r); }
     });
-  })();
+  });
+
+  // ── Top bar line, the app tilting upright, and sections moving in, all as you scroll ──
+  var top = $("top"), device = $("device"), ticking = false;
+  function onScroll() {
+    ticking = false;
+    top.classList.toggle("scrolled", scrollY > 8);
+    if (still) return;
+    var box = device.getBoundingClientRect(), vh = innerHeight || 800;
+    var p = Math.min(1, Math.max(0, (vh - box.top) / (vh * 0.75)));   // 0 as it comes into view, 1 when well inside
+    var ease = 1 - Math.pow(1 - p, 3);
+    device.style.setProperty("--rx", (24 * (1 - ease)).toFixed(2) + "deg");
+    device.style.setProperty("--s", (0.9 + 0.1 * ease).toFixed(3));
+  }
+  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener("resize", onScroll);
+  onScroll();
+  var reveals = document.querySelectorAll(".reveal");
+  if (!still && "IntersectionObserver" in window) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    Array.prototype.forEach.call(reveals, function (el) { seen.observe(el); });
+  } else {
+    Array.prototype.forEach.call(reveals, function (el) { el.classList.add("in"); });
+  }
+
+  // ── The voice orb: thousands of points on a sphere, with waves running through it as if it were speaking.
+  //    Drawn with WebGL, no libraries. Still for visitors who ask for less motion; a soft circle without WebGL. ──
+  var stage = $("stage"), canvas = $("orb");
+  var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
+  var N = 5200, RING = 900, golden = Math.PI * (3 - Math.sqrt(5));
+  var data = new Float32Array((N + RING) * 4);
+  for (var i = 0; i < N; i++) {                         // a Fibonacci sphere: evenly spread points
+    var y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), a = golden * i;
+    data.set([Math.cos(a) * r, y, Math.sin(a) * r, 0], i * 4);
+  }
+  for (var j = 0; j < RING; j++) {                      // a thin ring around it
+    var t = (j / RING) * Math.PI * 2, rr = 1.42 + 0.06 * ((j * 7919) % 13) / 13;
+    data.set([Math.cos(t) * rr, 0, Math.sin(t) * rr, 1], (N + j) * 4);
+  }
+  var gl = null;
+  try { gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: false }); } catch (e) { gl = null; }
+  if (!gl) return;                                      // the soft circle stays
+
+  var VS = [
+    "attribute vec4 a_p;",
+    "uniform float u_t, u_amp, u_size, u_aspect;",
+    "uniform vec2 u_tilt;",
+    "varying float v_depth, v_glow;",
+    "void main() {",
+    "  vec3 p = a_p.xyz; float ring = a_p.w;",
+    "  float w = sin(5.0 * p.y + 2.2 * p.x + u_t * 1.1) * 0.07 + sin(9.0 * p.z - 3.0 * p.y - u_t * 1.7) * 0.04;",
+    "  float band = exp(-pow((p.y - sin(u_t * 0.55) * 0.65) * 3.2, 2.0));",
+    "  float grow = 1.0 + (w * (0.55 + u_amp) + band * 0.12 * u_amp) * (1.0 - ring);",
+    "  p *= grow; p.y += ring * sin(u_t * 0.9 + p.x * 3.0) * 0.03;",
+    "  float a = u_t * 0.12 + u_tilt.x * 0.6 - ring * u_t * 0.2; float c = cos(a), s = sin(a);",
+    "  p = vec3(c * p.x + s * p.z, p.y, -s * p.x + c * p.z);",
+    "  float b = 0.36 + u_tilt.y * 0.35 + ring * 0.14; c = cos(b); s = sin(b);",
+    "  p = vec3(p.x, c * p.y - s * p.z, s * p.y + c * p.z);",
+    "  float persp = 2.35 / (3.6 - p.z);",
+    "  gl_Position = vec4(p.x * persp / max(u_aspect, 1.0), p.y * persp * min(u_aspect, 1.0), 0.0, 1.0);",
+    "  v_depth = clamp((p.z + 1.4) / 2.8, 0.0, 1.0);",
+    "  v_glow = band * (1.0 - ring);",
+    "  gl_PointSize = u_size * persp * (0.55 + v_depth) * (1.0 - 0.35 * ring);",
+    "}"].join("\n");
+  var FS = [
+    "precision mediump float;",
+    "uniform vec3 u_c1, u_c2; uniform float u_alpha;",
+    "varying float v_depth, v_glow;",
+    "void main() {",
+    "  float d = length(gl_PointCoord - 0.5);",
+    "  if (d > 0.5) discard;",
+    "  float soft = 1.0 - smoothstep(0.22, 0.5, d);",
+    "  vec3 col = mix(u_c1, u_c2, clamp(v_depth * 0.7 + v_glow * 0.6, 0.0, 1.0));",
+    "  gl_FragColor = vec4(col, soft * (0.22 + 0.78 * v_depth) * u_alpha);",
+    "}"].join("\n");
+  function shader(type, src) {
+    var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+  }
+  var vs = shader(gl.VERTEX_SHADER, VS), fs = shader(gl.FRAGMENT_SHADER, FS);
+  if (!vs || !fs) return;
+  var prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+  var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+  var loc = gl.getAttribLocation(prog, "a_p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 4, gl.FLOAT, false, 0, 0);
+  var U = {};
+  ["u_t", "u_amp", "u_size", "u_aspect", "u_tilt", "u_c1", "u_c2", "u_alpha"].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+  gl.enable(gl.BLEND);
+  stage.classList.add("orb-live");
+
+  var width = 0, height = 0, dpr = 1;
+  function fit() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = Math.max(1, Math.round(canvas.clientWidth * dpr)); height = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
+    gl.viewport(0, 0, width, height);
+  }
+  function colours() {
+    var night = dark && dark.matches;
+    // Night: coral glowing on black (added light). Day: deep coral dots on warm white.
+    gl.blendFunc(gl.SRC_ALPHA, night ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
+    gl.uniform3f(U.u_c1, night ? 0.64 : 0.56, night ? 0.29 : 0.24, night ? 0.18 : 0.15);
+    gl.uniform3f(U.u_c2, night ? 0.98 : 0.93, night ? 0.62 : 0.49, night ? 0.47 : 0.33);
+    gl.uniform1f(U.u_alpha, night ? 0.78 : 1.0);
+  }
+  var tilt = [0, 0], want = [0, 0], start = performance.now(), running = true, frame = 0;
+  function draw(now) {
+    var s = still ? 1.4 : (now - start) / 1000;
+    tilt[0] += (want[0] - tilt[0]) * 0.05; tilt[1] += (want[1] - tilt[1]) * 0.05;
+    var amp = still ? 0.4 : 0.28 + 0.42 * Math.abs(Math.sin(s * 2.3)) * Math.abs(Math.sin(s * 0.71 + 0.4));
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform1f(U.u_t, s); gl.uniform1f(U.u_amp, amp);
+    gl.uniform1f(U.u_size, 5.6 * dpr * Math.max(0.75, Math.min(width, height) / (520 * dpr)));
+    gl.uniform1f(U.u_aspect, width / height);
+    gl.uniform2f(U.u_tilt, tilt[0], tilt[1]);
+    gl.drawArrays(gl.POINTS, 0, N + RING);
+  }
+  function loop(now) {
+    frame = 0;
+    if (!running) return;
+    draw(now);
+    frame = requestAnimationFrame(loop);
+  }
+  function go() { if (!frame && running && !still) frame = requestAnimationFrame(loop); }
+  fit(); colours(); draw(performance.now());
+  if (window.ResizeObserver) new ResizeObserver(function () { fit(); draw(performance.now()); }).observe(canvas);
+  if (dark && dark.addEventListener) dark.addEventListener("change", function () { colours(); draw(performance.now()); });
+  canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); running = false; stage.classList.remove("orb-live"); });
+  if (still) return;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      running = entries[0].isIntersecting;
+      if (running) go(); else if (frame) { cancelAnimationFrame(frame); frame = 0; }
+    }).observe(stage);
+  }
+  addEventListener("pointermove", function (e) {
+    if (e.pointerType === "touch") return;
+    want = [(e.clientX / innerWidth - 0.5) * 1.2, (e.clientY / innerHeight - 0.5) * 0.8];
+  }, { passive: true });
+  go();
+})();
 </script>
 </body>
 </html>
