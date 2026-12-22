@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Download TaskMeet</title>
+<meta name="description" content="Download the TaskMeet app for Mac or Windows, and how to install it.">
+<style>
+  :root {
+    --bg: #F8F5F4; --raised: #FFFFFF; --line: #E6DCE1; --ink: #141416; --soft: #625A62;
+    --coral: #EE7C53; --on-coral: #141416; --tint: #F3EEF0; --strong: #A3492F; --warn: #FCEFE9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0B0B0C; --raised: #151416; --line: #262427; --ink: #F3F0F1; --soft: #A9A1A7;
+      --tint: #1C1A1D; --strong: #F09A78; --warn: #2A1B15;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 620px; margin: 0 auto; padding: 56px 24px 40px; }
+  h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; margin: 14px 0 8px; }
+  h2 { font-size: 20px; margin: 44px 0 12px; }
+  h3 { font-size: 16px; margin: 24px 0 8px; }
+  p, ol, ul { margin: 0 0 12px; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 6px 0; }
+  li::marker { color: var(--soft); }
+  b { font-weight: 600; }
+  a { color: inherit; }
+  .mark { width: 48px; height: 48px; display: block; }
+  .lead { font-size: 19px; color: var(--soft); margin-bottom: 32px; }
+  .get { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--raised); }
+  .button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 22px; border-radius: 12px; background: var(--coral); color: var(--on-coral); font-size: 18px; font-weight: 600; text-decoration: none; }
+  .button:hover { filter: brightness(1.06); }
+  .button:focus-visible, .other:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+  .size { font-weight: 500; opacity: 0.75; font-size: 15px; }
+  .need { margin: 10px 0 0; color: var(--soft); font-size: 14px; text-align: center; }
+  .rule { height: 1px; background: var(--line); margin: 20px 0 16px; }
+  .other { display: block; text-align: center; font-size: 15px; font-weight: 500; }
+  .other span { color: var(--soft); font-weight: 400; }
+  .notice { margin: 0 0 18px; padding: 12px 14px; border-radius: 10px; background: var(--warn); color: var(--strong); font-weight: 500; }
+  .notice[hidden] { display: none; }
+  details { border: 1px solid var(--line); border-radius: 12px; margin: 10px 0; background: var(--raised); }
+  summary { cursor: pointer; padding: 14px 16px; font-weight: 600; list-style-position: inside; }
+  details > div { padding: 0 16px 6px; }
+  .note { color: var(--soft); font-size: 14px; }
+  .problem { margin: 16px 0; }
+  .problem p { margin: 4px 0; }
+  code { font: 13px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .commands { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0 8px; }
+  .commands pre { flex: 1; min-width: 0; margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--tint); overflow-x: auto; }
+  .commands button { min-height: 36px; }
+  details h3 { margin-top: 8px; }
+  button { font: inherit; font-size: 14px; font-weight: 600; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); cursor: pointer; }
+  button[hidden] { display: none; }
+  footer { margin-top: 48px; color: var(--soft); font-size: 13px; }
+  @media (max-width: 480px) { main { padding-top: 32px; } h1 { font-size: 34px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F08A60"/><stop offset="1" stop-color="#C85A36"/></linearGradient></defs>
+      <rect width="48" height="48" rx="11" fill="url(#g)"/>
+      <circle cx="24" cy="24" r="15" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="2"/>
+      <g stroke="#141416" stroke-width="3" stroke-linecap="round"><path d="M16.5 20.5v7"/><path d="M21.5 15.5v17"/><path d="M26.5 17.5v13"/><path d="M31.5 21v6"/></g>
+    </svg>
+    <h1>TaskMeet</h1>
+    <p class="lead">The TaskMeet app for our office: your meetings, tasks and projects, on your own computer.</p>
+  </header>
+
+  <section class="get" aria-label="Download">
+    <p id="phone" class="notice" hidden>TaskMeet works on a Mac or Windows computer, not on phones or tablets. Open this page on your computer.</p>
+    <a id="get" class="button" href="https://github.com/HarshMarodia5096/taskmeet-download/releases/download/app/TaskMeet.dmg">Download for Mac <span class="size">8 MB</span></a>
+    <p id="get-need" class="need">macOS 12 or newer, Apple chip or Intel</p>
+    <div class="rule"></div>
+    <a id="other" class="other" href="https://github.com/HarshMarodia5096/taskmeet-download/releases/download/app/TaskMeet-Setup.exe">Download for Windows <span>3 MB</span></a>
+    <p id="other-need" class="need">Windows 10 or 11 (64-bit)</p>
+  </section>
+
+  <h2>Before you start</h2>
+  <ul>
+    <li>Be on the <b>office Wi-Fi</b>. TaskMeet only works there.</li>
+    <li>Have your <b>TaskMeet username</b> and <b>password</b> ready. Your admin or manager gives them to you.</li>
+  </ul>
+
+  <h2>How to install</h2>
+  <details id="mac-steps" open>
+    <summary>On a Mac</summary>
+    <div><ol>
+      <li>Open <b>TaskMeet.dmg</b> and drag TaskMeet onto the Applications folder.</li>
+      <li>Open TaskMeet from Applications. The Mac says <i>“TaskMeet” Not Opened</i>. This is normal: click <b>Done</b>, not Move to Bin.</li>
+      <li>Open <b>System Settings › Privacy &amp; Security</b>, scroll down, click <b>Open Anyway</b> next to TaskMeet, and enter your Mac password. You only do this once.</li>
+    </ol></div>
+  </details>
+  <details id="win-steps" open>
+    <summary>On a Windows PC</summary>
+    <div><ol>
+      <li>If your browser says <i>TaskMeet-Setup.exe isn't commonly downloaded</i>, keep it. In Edge: click <b>⋯</b> › <b>Keep</b> › <b>Show more</b> › <b>Keep anyway</b>. In Chrome: click <b>Keep</b>.</li>
+      <li>Double-click <b>TaskMeet-Setup.exe</b>.</li>
+      <li>If Windows says <i>Windows protected your PC</i>, click <b>More info</b>, then <b>Run anyway</b>.</li>
+      <li>Follow the installer, then open TaskMeet.</li>
+    </ol></div>
+  </details>
+
+  <h3>Then, on both</h3>
+  <ol>
+    <li>TaskMeet finds the office TaskMeet by itself. Sign in with your username and password.</li>
+    <li>If TaskMeet asks you to choose a new password, choose one only you know.</li>
+    <li>When TaskMeet asks for the microphone, click <b>Allow</b>. It needs it to record meetings.</li>
+    <li>Record your voice when TaskMeet asks, so it knows who is speaking in a meeting.</li>
+  </ol>
+  <p class="note">The connection to the office TaskMeet is encrypted, and the app talks only to that one computer.</p>
+
+  <h2>If something goes wrong</h2>
+  <div class="problem">
+    <p><b>“TaskMeet can't be reached”</b></p>
+    <p>Check that you are on the office Wi-Fi, then click <b>Try again</b>. If it still fails, the TaskMeet computer may be switched off: ask your admin.</p>
+  </div>
+  <div class="problem">
+    <p><b>“A different computer answered”</b> or TaskMeet asks for an address</p>
+    <p>Click <b>Use the address that came with TaskMeet</b> if you see it. Otherwise ask your admin for the current office address, open <b>TaskMeet › Office server…</b> in the menu, paste the whole address and click <b>Connect</b>.</p>
+  </div>
+  <div class="problem">
+    <p><b>Forgot your password</b></p>
+    <p>Ask your admin or manager for a new one.</p>
+  </div>
+  <div class="problem">
+    <p><b>The meeting does not hear you</b></p>
+    <p>Allow the microphone for TaskMeet. Mac: System Settings › Privacy &amp; Security › Microphone. Windows: Settings › Privacy &amp; security › Microphone.</p>
+  </div>
+  <p>Still stuck? Ask your admin.</p>
+
+  <h2>Uninstall TaskMeet</h2>
+  <details id="uninstall">
+    <summary>How to remove TaskMeet from your computer</summary>
+    <div>
+      <h3>On a Mac</h3>
+      <ol>
+        <li>Quit TaskMeet (<b>TaskMeet › Quit TaskMeet</b>).</li>
+        <li>Open <b>Terminal</b> (press ⌘ Space, type Terminal, press Return), paste these lines and press Return:</li>
+      </ol>
+      <div class="commands"><pre id="mac-uninstall"><code>rm -rf /Applications/TaskMeet.app \
+  ~/Library/"Application Support"/app.taskmeet.desktop \
+  ~/Library/Caches/app.taskmeet.desktop \
+  ~/Library/WebKit/app.taskmeet.desktop
+tccutil reset Microphone app.taskmeet.desktop</code></pre><button id="copy-uninstall" type="button" hidden>Copy</button></div>
+      <p class="note">This removes the app, its saved sign-in and the microphone permission. Your meetings and tasks stay in the office TaskMeet.</p>
+      <h3>On a Windows PC</h3>
+      <ol>
+        <li>Quit TaskMeet (<b>TaskMeet › Quit TaskMeet</b>).</li>
+        <li>Open <b>Settings › Apps › Installed apps</b>, click <b>⋯</b> next to TaskMeet, then <b>Uninstall</b>.</li>
+        <li>Tick <b>Delete the application data</b>, then click <b>Uninstall</b>.</li>
+      </ol>
+    </div>
+  </details>
+
+  <footer>Updated 22 December 2026</footer>
+</main>
+<script>
+  (function () {
+    var nav = navigator, hints = nav.userAgentData || {};
+    var ua = nav.userAgent || "", platform = hints.platform || nav.platform || "";
+    var tablet = /mac/i.test(platform) && nav.maxTouchPoints > 1; // an iPad says it is a Mac
+    var phone = hints.mobile === true || tablet || /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+    var windows = !phone && /win/i.test(platform + " " + ua);
+    var $ = function (id) { return document.getElementById(id); };
+
+    if (phone) $("phone").hidden = false;
+    if (windows) {
+      var get = $("get"), other = $("other"), href = get.getAttribute("href");
+      get.setAttribute("href", other.getAttribute("href"));
+      other.setAttribute("href", href);
+      var label = get.innerHTML;
+      get.innerHTML = other.innerHTML.replace("<span>", '<span class="size">');
+      other.innerHTML = label.replace(' class="size"', "");
+      var need = $("get-need").textContent;
+      $("get-need").textContent = $("other-need").textContent;
+      $("other-need").textContent = need;
+    }
+    if (!phone) $(windows ? "mac-steps" : "win-steps").open = false;
+
+    var button = $("copy-uninstall"), from = $("mac-uninstall");
+    button.hidden = false;
+    button.addEventListener("click", function () {
+      var done = function () { button.textContent = "Copied"; setTimeout(function () { button.textContent = "Copy"; }, 2000); };
+      if (nav.clipboard && nav.clipboard.writeText) nav.clipboard.writeText(from.textContent.trim()).then(done, function () {});
+      else { var r = document.createRange(); r.selectNodeContents(from); getSelection().removeAllRanges(); getSelection().addRange(r); }
+    });
+  })();
+</script>
+</body>
+</html>
