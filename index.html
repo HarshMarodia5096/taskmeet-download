@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <title>Download TaskMeet</title>
 <meta name="description" content="The TaskMeet app for our office, for Mac and Windows, and the colleague handbook.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23EE7C53'/%3E%3Cg stroke='%23141416' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M16.5 20.5v7M21.5 15.5v17M26.5 17.5v13M31.5 21v6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect x='1' y='1' width='46' height='46' rx='11' fill='%23141416' stroke='%23FFFFFF' stroke-opacity='0.14'/%3E%3Cpath d='M11 13.9A16.4 16.4 0 0 0 11 34.1' stroke='%23EE7C53' stroke-width='3.7' stroke-linecap='round'/%3E%3Cpath d='M37 13.9A16.4 16.4 0 0 1 37 34.1' stroke='%23A3492F' stroke-width='3.7' stroke-linecap='round'/%3E%3Cpath d='M23.9 22.9V33.2M16.6 22.9H27.6L31.3 19' stroke='%23FFFFFF' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   /* TaskMeet's colours: warm white or deep black, with coral. Flat surfaces, no glass. The 3D is in the hero orb, the
      app preview and the handbook, and stops for visitors who ask their computer for less motion. */
@@ -186,11 +186,11 @@
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="TaskMeet">
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F08A60"/><stop offset="1" stop-color="#C85A36"/></linearGradient></defs>
-        <rect width="48" height="48" rx="11" fill="url(#g)"/>
-        <circle cx="24" cy="24" r="15" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="2"/>
-        <g stroke="#141416" stroke-width="3" stroke-linecap="round"><path d="M16.5 20.5v7"/><path d="M21.5 15.5v17"/><path d="M26.5 17.5v13"/><path d="M31.5 21v6"/></g>
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect x="0.9" y="0.9" width="46.2" height="46.2" rx="10.8" fill="#141416" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+        <path d="M11.04 13.87A16.44 16.44 0 0 0 11.04 34.13" stroke="#EE7C53" stroke-width="3.7" stroke-linecap="round"/>
+        <path d="M36.96 13.87A16.44 16.44 0 0 1 36.96 34.13" stroke="#A3492F" stroke-width="3.7" stroke-linecap="round"/>
+        <path d="M23.88 22.92V33.24M16.56 22.92H27.6L31.32 18.96" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       TaskMeet
     </a>
@@ -207,15 +207,15 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <div>
-        <div class="eyebrow">For our office</div>
+        <div class="eyebrow">For our office · Version 1.1.0</div>
         <h1 id="hero-title">Your meetings, tasks and projects. <em>On your own computer.</em></h1>
-        <p class="lead">TaskMeet records the 7 PM stand-up, turns what was said into tasks, and keeps your day in one place. Install it once; it finds the office TaskMeet by itself.</p>
+        <p class="lead">TaskMeet records the 7 PM stand-up, turns what was said into tasks, and keeps your day in one place. Install version 1.1 once; it finds the office TaskMeet by itself and updates itself from then on.</p>
         <p id="phone" class="notice" hidden>TaskMeet works on a Mac or Windows computer, not on phones or tablets. Open this page on your computer.</p>
         <div class="actions">
           <a id="get" class="button" href="https://github.com/HarshMarodia5096/taskmeet-download/releases/download/app/TaskMeet.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span id="get-label">Download for Mac</span> <span class="size" id="get-size">10 MB</span></a>
           <a id="other" class="ghost" href="https://github.com/HarshMarodia5096/taskmeet-download/releases/download/app/TaskMeet-Setup.exe"><span id="other-label">Also for Windows</span> <span class="size" id="other-size">3 MB</span></a>
         </div>
-        <p class="need"><span id="get-need">macOS 12 or newer, Apple chip or Intel</span> · <span id="other-need">Windows 10 or 11 (64-bit)</span></p>
+        <p class="need"><span id="get-need">macOS 12 or newer, Apple chip or Intel</span> · <span id="other-need">Windows 10 or 11 (64-bit)</span> · Auto-updates included</p>
       </div>
       <div class="stage" id="stage" aria-hidden="true">
         <div class="orb-still"></div>
@@ -360,6 +360,7 @@
         <p class="intro">Most problems have a one-minute fix. Still stuck? Ask your admin, and tell them what the screen says.</p>
       </div>
       <div class="faq">
+        <details class="q reveal"><summary>Updating from version 1.0 to 1.1</summary><div class="a"><p>Install <b>TaskMeet 1.1.0</b> once from this page to get the new logo and automatic updates. After that, you will not need to download installers again — future updates arrive in the background and apply automatically when you restart TaskMeet, and open pages refresh themselves safely.</p></div></details>
         <details class="q reveal"><summary>“TaskMeet can't be reached”</summary><div class="a"><p>Check that you are on the office Wi-Fi, then click <b>Try again</b>. If it still fails, the TaskMeet computer may be switched off: ask your admin.</p></div></details>
         <details class="q reveal"><summary>“A different computer answered”, or TaskMeet asks for an address</summary><div class="a"><p>Click <b>Use the address that came with TaskMeet</b> if you see it. Otherwise ask your admin for the current office address, open <b>TaskMeet › Office server…</b> in the menu, paste the whole address and click <b>Connect</b>.</p></div></details>
         <details class="q reveal"><summary>Forgot your password</summary><div class="a"><p>Ask your admin or manager for a new one.</p></div></details>
@@ -402,7 +403,7 @@ tccutil reset Microphone app.taskmeet.desktop</pre><button type="button" class="
 
 <footer>
   <div class="wrap">
-    <span>TaskMeet for our office · Updated 24 December 2026</span>
+    <span>TaskMeet for our office · Updated 25 December 2026</span>
     <span>Questions? Ask your admin.</span>
   </div>
 </footer>
